@@ -6,7 +6,7 @@ public class EnemyGenerator : MonoBehaviour
 {
     public GameObject Enemy;
     public float EnemyTimer = 0.0f;
-    public float EnemyApart = 3.0f;
+    public float EnemyApart = 5.0f;
     // Start is called before the first frame update
     void Start()
     {

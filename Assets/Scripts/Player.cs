@@ -22,7 +22,8 @@ public class Player : MonoBehaviour
 
         if (ShootTimer > ShootApart)
         {
-            Instantiate(Bullet, this.transform.localPosition + 1.5f * transform.up, this.transform.localRotation);
+            Instantiate(Bullet, this.transform.localPosition + 0.6f * transform.up + 0.515f * transform.right, this.transform.localRotation);
+            Instantiate(Bullet, this.transform.localPosition + 0.61f * transform.up - 0.515f * transform.right, this.transform.localRotation);
             ShootTimer -= ShootApart;
         }
         
