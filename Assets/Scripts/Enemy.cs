@@ -60,7 +60,8 @@ public class Enemy : MonoBehaviour
             myCollider.size = new Vector2(3.0f, 1.4f);
         }
         //獲得得点をもとに加速
-        speed += 0.01f * GManager.Instance.score;
+        speed += 0.0005f * GManager.Instance.score;
+        speed = Mathf.Clamp(speed, 0.05f, 1.5f);
     }
 
     // Update is called once per frame
@@ -72,6 +73,16 @@ public class Enemy : MonoBehaviour
         {
             GManager.Instance.score += score;
             GManager.Instance.charge ++;
+            GManager.Instance.charge = Mathf.Clamp(GManager.Instance.charge, 0, 50);
+            if(GManager.Instance.HVshoot)
+            {
+                GManager.Instance.score_atHVS += score;
+                GManager.Instance.hit_atHVS ++;
+            }
+            Destroy(this.gameObject);
+        }
+        if (GManager.Instance.GamePlay == 0)
+        {
             Destroy(this.gameObject);
         }
     }

@@ -23,5 +23,9 @@ public class Bullet : MonoBehaviour
         this.transform.localPosition += transform.up * speed * Time.deltaTime;
         if (this.transform.position.magnitude > 30)
             Destroy(this.gameObject);
+        if (GManager.Instance.GamePlay == 0)
+        {
+            Destroy(this.gameObject);
+        }
     }
 }

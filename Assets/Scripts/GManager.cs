@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class GManager : SingletonMonoBehaviour<GManager>
 {
@@ -9,13 +10,18 @@ public class GManager : SingletonMonoBehaviour<GManager>
     public int score;
     public int Hscore;
     public int charge;
-    public int GamePlay = 1;//0:タイトル画面 1:プレイ中 2:ポーズ中 3:ゲームオーバー（リザルト画面）
+    //[System.NonSerialized]
+    public int GamePlay = 0;//0:タイトル画面 1:プレイ中 2:ポーズ中 3:ゲームオーバー（リザルト画面）
     //public bool Pouse;//ポーズ中はon
     public bool HVshoot;//高速連射開始でon
+    public bool HVshoot_off;//高速連射終了でon
+    public int score_atHVS;//高速連射中の獲得点
+    public int hit_atHVS;//高速連射中の撃破数
+
     public Sprite[] enemy_sprite = new Sprite[5];
     public Sprite HVbullet_sprite;
-    [System.NonSerialized]
-    public GameObject button_left;
+    public Sprite HVshootButtom_sprite;
+    public Sprite HVshootPlayer_sprite;
 
     [SerializeField]
     private GameObject TextScore;
@@ -27,7 +33,23 @@ public class GManager : SingletonMonoBehaviour<GManager>
     private TextMeshProUGUI TXLife;
     private TextMeshProUGUI TXCharge;
     //    private TextMeshProUGUI TXResult;
+    public Slider slider_charge;
 
+    public GameObject TextScore2pos;//4:3用のTXScore位置
+    private Vector2 PosScore;
+    private Vector2 PosScore2;
+
+    public GameObject canvus0;//GamePlay = 0 のときに 表示されるcanvus
+    public GameObject canvus0_title;//GamePlay = 0 のときに 表示されるcanvus1
+    public GameObject canvus0_howto;//GamePlay = 0 のときに 表示されるcanvus2
+    public GameObject canvus1;//GamePlay = 1 のときに 表示されるcanvus
+    public GameObject pause_board;
+
+    public float EnemyTimer = 0.0f;
+    [SerializeField]
+    private bool replay_flag;
+    [SerializeField]
+    private float ReplayTimer = 0.0f;
     // Start is called before the first frame update
     void Start()
     {
@@ -37,6 +59,10 @@ public class GManager : SingletonMonoBehaviour<GManager>
         TXScore = TextScore.GetComponent<TextMeshProUGUI>();
         TXLife = TextLife.GetComponent<TextMeshProUGUI>();
         TXCharge = TextCharge.GetComponent<TextMeshProUGUI>();
+        PosScore = TextScore.transform.position;
+        PosScore2 = TextScore2pos.transform.position;
+
+        canvus1.SetActive(false);
     }
 
     // Update is called once per frame
@@ -48,5 +74,95 @@ public class GManager : SingletonMonoBehaviour<GManager>
         //TXScore.text = Mathf.Clamp(mode1 - score, 0, 100) + "";
         //TXTime2.text = string.Format("<color=#E6E6E600>0</color><size=7>{0}</size>", time002[1]);
         //TXResult.text = string.Format("{0}<color=#ECC37B00>{1}</color>", str1, str2);
+
+        slider_charge.value = charge;
+
+        if(Screen.width/Screen.height>1.5f)
+        {
+            TextScore.transform.position = PosScore;
+        }
+        else
+        {
+            TextScore.transform.position = PosScore2;
+        }
+
+        if(replay_flag)
+        {
+            ReplayTimer += Time.deltaTime;
+            if (ReplayTimer > 0.1f)
+            {
+                replay_flag = false;
+                ReplayTimer = 0;
+                maingame();
+            }
+        }
+    }
+    //タイトル画面でStartを選択したとき
+    public void maingame()
+    {
+        life = 3;
+        score = 0;
+        charge = 0;
+        HVshoot = false;
+        HVshoot_off = true;
+        score_atHVS = 0;
+        hit_atHVS = 0;
+        EnemyTimer = 25.0f;
+
+        GamePlay = 1;
+        Time.timeScale = 1.0f;
+        canvus0.SetActive(false);
+        canvus1.SetActive(true);
+        pause_board.SetActive(false);
+    }
+    //タイトル画面で遊び方を選択したとき
+    public void howto()
+    {
+        canvus0_howto.SetActive(true);
+        canvus0_title.SetActive(false);
+    }
+    //遊び方画面で戻るを選択したとき
+    public void howtoend()
+    {
+        canvus0_title.SetActive(true);
+        canvus0_howto.SetActive(false);
+    }
+    //ゲーム画面でポーズを選択したとき
+    public void pause()
+    {
+        pause_board.SetActive(true);
+        GamePlay = 2;
+        Time.timeScale = 0.0f;
+    }
+    //ポーズ画面でReturnToGameを選択したとき
+    public void pause_off()
+    {
+        GamePlay = 1;
+        Time.timeScale = 1.0f;
+        pause_board.SetActive(false);
+    }
+    //ポーズ画面でReturnToTitleを選択したとき
+    public void returntitle()
+    {
+        life = 3;
+        score = 0;
+        charge = 0;
+        HVshoot = false;
+        HVshoot_off = true;
+        score_atHVS = 0;
+        hit_atHVS = 0;
+        EnemyTimer = 0.0f;
+
+        GamePlay = 0;
+        canvus0.SetActive(true);
+        canvus1.SetActive(false);
+    }
+    //ポーズ画面でReplayを選択したとき
+    public void replay()
+    {
+        Time.timeScale = 1.0f;
+        GamePlay = 0;
+        canvus1.SetActive(false);
+        replay_flag = true;
     }
 }
