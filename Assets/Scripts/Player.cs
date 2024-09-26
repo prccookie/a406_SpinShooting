@@ -14,6 +14,7 @@ public class Player : MonoBehaviour
     [SerializeField]
     private Sprite[] mySprites = new Sprite[4];
     private float AnimTimer;
+    private bool respawn;
     // Start is called before the first frame update
     void Start()
     {
@@ -27,11 +28,16 @@ public class Player : MonoBehaviour
         if (GManager.Instance.GamePlay == 0)
         {
             this.transform.rotation = Quaternion.identity;
+            myRenderer.color = Color.white;
+            myRenderer.sprite = mySprites[0];
+            respawn = false;
+            GManager.Instance.dameged_flag = false;
         }
         if (GManager.Instance.GamePlay == 1)
         {
             ShootTimer += Time.deltaTime;
             AnimTimer += Time.deltaTime;
+            //例：HVS中、ShootTimerが0.5-5.5の間ノーマル、それ以外は光る
             if (AnimTimer > 0.25f)
             {
                 if (!GManager.Instance.HVshoot)
@@ -73,6 +79,46 @@ public class Player : MonoBehaviour
                 GManager.Instance.score += GManager.Instance.score_atHVS * GManager.Instance.hit_atHVS;
                 GManager.Instance.score_atHVS = 0;
                 GManager.Instance.hit_atHVS = 0;
+            }
+        }
+        if (GManager.Instance.dameged_flag && !respawn)
+        {
+            //ダメージ処理
+            //自機が爆発する
+            //ライフ減算、1以上なら続行
+            //
+            //周りの敵機が消える
+            //自機が復活
+            //
+            //0ならゲームオーバー画面
+            //gameover() return
+            GManager.Instance.life --;
+            ShootTimer = -5.0f;
+            HVShootTimer += 7.0f;
+            myRenderer.sprite = mySprites[3];
+            if (GManager.Instance.life > 0)
+            {
+                respawn = true;
+            }
+            else
+            {
+                GManager.Instance.dameged_flag = false;
+                GManager.Instance.gameover();
+            }
+        }
+        if(respawn)
+        {
+            if(ShootTimer > 0.0f)
+            {
+                //敵がすべて消える
+                myRenderer.sprite = mySprites[0];
+                myRenderer.color = Color.white;
+                respawn = false;
+                GManager.Instance.dameged_flag = false;
+            }
+            else if (ShootTimer > -1.0f)
+            {
+                myRenderer.color = Color.clear;
             }
         }
     }

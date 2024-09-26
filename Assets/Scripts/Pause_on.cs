@@ -41,5 +41,16 @@ public class Pause_on : MonoBehaviour, IPointerClickHandler
                 GManager.Instance.replay();
             }
         }
+        if (GManager.Instance.GamePlay == 3)
+        {
+            if (myname == "ReturnTitle")
+            {
+                GManager.Instance.returntitle();
+            }
+            if (myname == "Replay")
+            {
+                GManager.Instance.replay();
+            }
+        }
     }
 }

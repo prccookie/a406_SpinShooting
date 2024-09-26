@@ -29,11 +29,20 @@ public class GManager : SingletonMonoBehaviour<GManager>
     private GameObject TextLife;
     [SerializeField]
     private GameObject TextCharge;
+    [SerializeField]
+    private GameObject TextHiScore;
+    [SerializeField]
+    private GameObject TextScore_res;
+    [SerializeField]
+    private GameObject TextHiScore_res;
     private TextMeshProUGUI TXScore;
     private TextMeshProUGUI TXLife;
     private TextMeshProUGUI TXCharge;
     //    private TextMeshProUGUI TXResult;
     public Slider slider_charge;
+    private TextMeshProUGUI TXHiScore;
+    private TextMeshProUGUI TXScore_res;
+    private TextMeshProUGUI TXHiScore_res;
 
     public GameObject TextScore2pos;//4:3用のTXScore位置
     private Vector2 PosScore;
@@ -44,12 +53,18 @@ public class GManager : SingletonMonoBehaviour<GManager>
     public GameObject canvus0_howto;//GamePlay = 0 のときに 表示されるcanvus2
     public GameObject canvus1;//GamePlay = 1 のときに 表示されるcanvus
     public GameObject pause_board;
+    public GameObject result_board;
+    public GameObject gameover_logo;
 
     public float EnemyTimer = 0.0f;
-    [SerializeField]
     private bool replay_flag;
-    [SerializeField]
     private float ReplayTimer = 0.0f;
+    public float GameoverTimer = 0.0f;
+
+    //[SerializeField]
+    public bool dameged_flag;
+    public bool gameover_flag;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -61,6 +76,9 @@ public class GManager : SingletonMonoBehaviour<GManager>
         TXCharge = TextCharge.GetComponent<TextMeshProUGUI>();
         PosScore = TextScore.transform.position;
         PosScore2 = TextScore2pos.transform.position;
+        TXHiScore = TextHiScore.GetComponent<TextMeshProUGUI>();
+        TXScore_res = TextScore_res.GetComponent<TextMeshProUGUI>();
+        TXHiScore_res = TextHiScore_res.GetComponent<TextMeshProUGUI>();
 
         canvus1.SetActive(false);
     }
@@ -74,6 +92,8 @@ public class GManager : SingletonMonoBehaviour<GManager>
         //TXScore.text = Mathf.Clamp(mode1 - score, 0, 100) + "";
         //TXTime2.text = string.Format("<color=#E6E6E600>0</color><size=7>{0}</size>", time002[1]);
         //TXResult.text = string.Format("{0}<color=#ECC37B00>{1}</color>", str1, str2);
+        TXScore_res.text = string.Format("      Score     :{0:000000}", score);
+        TXHiScore_res.text = string.Format("HighScore:{0:000000}", Hscore);
 
         slider_charge.value = charge;
 
@@ -96,6 +116,18 @@ public class GManager : SingletonMonoBehaviour<GManager>
                 maingame();
             }
         }
+        if (gameover_flag && GamePlay == 3)
+        {
+            gameover_logo.SetActive(true);
+            GameoverTimer += Time.deltaTime;
+            if(GameoverTimer > 1.0f)
+            {
+                gameover_logo.SetActive(false);
+                result_board.SetActive(true);
+                gameover_flag = false;
+                GameoverTimer = 0.0f;
+            }
+        }
     }
     //タイトル画面でStartを選択したとき
     public void maingame()
@@ -108,12 +140,15 @@ public class GManager : SingletonMonoBehaviour<GManager>
         score_atHVS = 0;
         hit_atHVS = 0;
         EnemyTimer = 25.0f;
+        GameoverTimer = 0.0f;
 
         GamePlay = 1;
         Time.timeScale = 1.0f;
         canvus0.SetActive(false);
         canvus1.SetActive(true);
         pause_board.SetActive(false);
+        result_board.SetActive(false);
+        gameover_logo.SetActive(false);
     }
     //タイトル画面で遊び方を選択したとき
     public void howto()
@@ -164,5 +199,12 @@ public class GManager : SingletonMonoBehaviour<GManager>
         GamePlay = 0;
         canvus1.SetActive(false);
         replay_flag = true;
+    }
+    //life=0になったとき
+    public void gameover()
+    {
+        //add++
+        GamePlay = 3;
+        gameover_flag = true;
     }
 }

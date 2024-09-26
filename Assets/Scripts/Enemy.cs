@@ -16,7 +16,7 @@ public class Enemy : MonoBehaviour
     {
         //原点を向くように角度を調整
         Vector3 eulerAngles = transform.eulerAngles; // ローカル変数に格納
-        eulerAngles.z = Mathf.Atan2(this.transform.position.x * -1, this.transform.position.y * 1) * Mathf.Rad2Deg; // ローカル変数に格納した値を上書き
+        eulerAngles.z = Mathf.Atan2(this.transform.position.x * 1, this.transform.position.y * -1) * Mathf.Rad2Deg; // ローカル変数に格納した値を上書き
         transform.eulerAngles = eulerAngles; // ローカル変数を代入
         //敵の硬さを設定
         life = Random.Range(1, 6);
@@ -67,7 +67,8 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        this.transform.localPosition -= transform.up * speed * Time.deltaTime;
+        if (GManager.Instance.GamePlay == 1)
+            this.transform.localPosition += transform.up * speed * Time.deltaTime;
 
         if (life < 0)
         {
@@ -92,6 +93,11 @@ public class Enemy : MonoBehaviour
         {
             Destroy(collision.gameObject);
             life--;
+        }
+        if (collision.gameObject.CompareTag("player"))
+        {
+            GManager.Instance.dameged_flag = true;
+            Destroy(this.gameObject);
         }
     }
 }
