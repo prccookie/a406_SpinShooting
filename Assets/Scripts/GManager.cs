@@ -55,6 +55,7 @@ public class GManager : SingletonMonoBehaviour<GManager>
     public GameObject pause_board;
     public GameObject result_board;
     public GameObject gameover_logo;
+    public GameObject enemy_kaboon;
 
     public float EnemyTimer = 0.0f;
     private bool replay_flag;
@@ -64,7 +65,9 @@ public class GManager : SingletonMonoBehaviour<GManager>
     //[SerializeField]
     public bool dameged_flag;
     public bool gameover_flag;
+    public bool del_enemys;
 
+    public int pageNO;
     // Start is called before the first frame update
     void Start()
     {
@@ -120,7 +123,7 @@ public class GManager : SingletonMonoBehaviour<GManager>
         {
             gameover_logo.SetActive(true);
             GameoverTimer += Time.deltaTime;
-            if(GameoverTimer > 1.0f)
+            if(GameoverTimer > 2.0f)
             {
                 gameover_logo.SetActive(false);
                 result_board.SetActive(true);

@@ -31,7 +31,16 @@ public class ButtonTitle : MonoBehaviour, IPointerClickHandler
             }
             if (myname == "HowtoEnd")
             {
+                GManager.Instance.pageNO = 0;
                 GManager.Instance.howtoend();
+            }
+            if (myname == "HowtoUp")
+            {
+                GManager.Instance.pageNO++;
+            }
+            if (myname == "HowtoDown")
+            {
+                GManager.Instance.pageNO--;
             }
         }
     }
