@@ -67,7 +67,10 @@ public class GManager : SingletonMonoBehaviour<GManager>
     public bool gameover_flag;
     public bool del_enemys;
 
+    [SerializeField]
     public int pageNO;
+    [SerializeField]
+    public float starttime;
     // Start is called before the first frame update
     void Start()
     {
@@ -95,18 +98,25 @@ public class GManager : SingletonMonoBehaviour<GManager>
         //TXScore.text = Mathf.Clamp(mode1 - score, 0, 100) + "";
         //TXTime2.text = string.Format("<color=#E6E6E600>0</color><size=7>{0}</size>", time002[1]);
         //TXResult.text = string.Format("{0}<color=#ECC37B00>{1}</color>", str1, str2);
+        TXHiScore.text = string.Format("{0:000000}", Hscore);
         TXScore_res.text = string.Format("      Score     :{0:000000}", score);
         TXHiScore_res.text = string.Format("HighScore:{0:000000}", Hscore);
 
         slider_charge.value = charge;
 
-        if(Screen.width/Screen.height>1.5f)
+        if(1.0f * Screen.width/Screen.height > 1.5f)
         {
             TextScore.transform.position = PosScore;
         }
         else
         {
             TextScore.transform.position = PosScore2;
+        }
+
+        if (score > Hscore)
+        {
+            Hscore = score;
+            PlayerPrefs.SetInt("HIGHSCORE", Hscore);
         }
 
         if(replay_flag)

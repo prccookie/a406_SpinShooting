@@ -19,6 +19,7 @@ public class ButtonTitle : MonoBehaviour, IPointerClickHandler
     }
     public void OnPointerClick(PointerEventData pointerData)
     {
+        GManager.Instance.starttime = Time.time;
         if (GManager.Instance.GamePlay == 0)
         {
             if (myname == "Start")
