@@ -93,6 +93,7 @@ public class Player : MonoBehaviour
             HVShootTimer += 7.0f;
             //自機が爆発する
             myRenderer.sprite = mySprites[3];
+            SoundManager.Instance.Play("倒された");
             if (GManager.Instance.life > 0)
             {
                 //ライフ1以上なら続行

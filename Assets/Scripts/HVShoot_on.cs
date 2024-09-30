@@ -33,6 +33,7 @@ public class HVShoot_on : MonoBehaviour, IPointerClickHandler
             GManager.Instance.charge -= 10;
             myImage.sprite = mySprite2;
             GManager.Instance.HVshoot = true;
+            SoundManager.Instance.Play("高速連射モード発動");
         }
     }
 }

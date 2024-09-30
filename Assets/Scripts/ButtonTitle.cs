@@ -24,14 +24,17 @@ public class ButtonTitle : MonoBehaviour, IPointerClickHandler
         {
             if (myname == "Start")
             {
+                SoundManager.Instance.Play("ボタン");
                 GManager.Instance.maingame();
             }
             if (myname == "Howto")
             {
+                SoundManager.Instance.Play("ボタン");
                 GManager.Instance.howto();
             }
             if (myname == "HowtoEnd")
             {
+                SoundManager.Instance.Play("ボタン");
                 GManager.Instance.pageNO = 0;
                 GManager.Instance.howtoend();
             }

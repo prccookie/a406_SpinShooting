@@ -9,6 +9,7 @@ public class Bullet : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        SoundManager.Instance.Play("発射");
         if (GManager.Instance.HVshoot)
         {
             speed *= 1.5f;

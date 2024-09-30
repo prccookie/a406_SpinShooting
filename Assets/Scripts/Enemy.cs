@@ -79,27 +79,27 @@ public class Enemy : MonoBehaviour
         myCollider = GetComponent<BoxCollider2D>();
         if (life == 1)
         {
-            myCollider.offset = new Vector2(0.0f, 0.0f);
-            myCollider.size = new Vector2(1.0f, 0.5f);
+            myCollider.offset = new Vector2(0.0f, 0.25f);
+            myCollider.size = new Vector2(0.9f, 0.5f);
         }
         if (life == 2)
         {
-            myCollider.offset = new Vector2(0.0f, -0.4f);
-            myCollider.size = new Vector2(1.0f, 1.25f);
+            myCollider.offset = new Vector2(0.0f, 0.26f);
+            myCollider.size = new Vector2(1.1f, 0.85f);
         }
         if (life == 3)
         {
-            myCollider.offset = new Vector2(0.0f, -0.23f);
-            myCollider.size = new Vector2(1.35f, 1.25f);
+            myCollider.offset = new Vector2(0.0f, 0.23f);
+            myCollider.size = new Vector2(1.5f, 1.25f);
         }
         if (life == 4)
         {
-            myCollider.offset = new Vector2(0.0f, -0.35f);
+            myCollider.offset = new Vector2(0.0f, 0.35f);
             myCollider.size = new Vector2(1.7f, 1.7f);
         }
         if (life == 5)
         {
-            myCollider.offset = new Vector2(0.0f, -0.35f);
+            myCollider.offset = new Vector2(0.0f, 0.35f);
             myCollider.size = new Vector2(3.0f, 1.4f);
         }
         //獲得得点をもとに加速
@@ -124,6 +124,7 @@ public class Enemy : MonoBehaviour
                 GManager.Instance.score_atHVS += score;
                 GManager.Instance.hit_atHVS ++;
             }
+            SoundManager.Instance.Play("倒した");
             Instantiate(kaboon, this.transform.localPosition, this.transform.localRotation);
             Destroy(this.gameObject);
         }

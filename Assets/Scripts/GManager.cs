@@ -139,6 +139,7 @@ public class GManager : SingletonMonoBehaviour<GManager>
                 result_board.SetActive(true);
                 gameover_flag = false;
                 GameoverTimer = 0.0f;
+                MusicManager.Instance.MusicChange(2);
             }
         }
     }
@@ -162,6 +163,7 @@ public class GManager : SingletonMonoBehaviour<GManager>
         pause_board.SetActive(false);
         result_board.SetActive(false);
         gameover_logo.SetActive(false);
+        MusicManager.Instance.MusicChange(1);
     }
     //タイトル画面で遊び方を選択したとき
     public void howto()
@@ -178,6 +180,7 @@ public class GManager : SingletonMonoBehaviour<GManager>
     //ゲーム画面でポーズを選択したとき
     public void pause()
     {
+        SoundManager.Instance.Play("ポーズ");
         pause_board.SetActive(true);
         GamePlay = 2;
         Time.timeScale = 0.0f;
@@ -187,6 +190,7 @@ public class GManager : SingletonMonoBehaviour<GManager>
     {
         GamePlay = 1;
         Time.timeScale = 1.0f;
+        SoundManager.Instance.Play("ボタン");
         pause_board.SetActive(false);
     }
     //ポーズ画面でReturnToTitleを選択したとき
@@ -204,6 +208,7 @@ public class GManager : SingletonMonoBehaviour<GManager>
         GamePlay = 0;
         canvus0.SetActive(true);
         canvus1.SetActive(false);
+        MusicManager.Instance.MusicChange(0);
     }
     //ポーズ画面でReplayを選択したとき
     public void replay()
@@ -212,6 +217,7 @@ public class GManager : SingletonMonoBehaviour<GManager>
         GamePlay = 0;
         canvus1.SetActive(false);
         replay_flag = true;
+        MusicManager.Instance.MusicChange(1);
     }
     //life=0になったとき
     public void gameover()
@@ -219,5 +225,6 @@ public class GManager : SingletonMonoBehaviour<GManager>
         //add++
         GamePlay = 3;
         gameover_flag = true;
+        MusicManager.Instance.MusicStop();
     }
 }
