@@ -51,6 +51,7 @@ public class GManager : SingletonMonoBehaviour<GManager>
     public GameObject canvus0;//GamePlay = 0 のときに 表示されるcanvus
     public GameObject canvus0_title;//GamePlay = 0 のときに 表示されるcanvus1
     public GameObject canvus0_howto;//GamePlay = 0 のときに 表示されるcanvus2
+    public GameObject canvus0_reset;//GamePlay = 0 のときに 表示されるcanvus3
     public GameObject canvus1;//GamePlay = 1 のときに 表示されるcanvus
     public GameObject pause_board;
     public GameObject result_board;
@@ -71,6 +72,12 @@ public class GManager : SingletonMonoBehaviour<GManager>
     public int pageNO;
     [SerializeField]
     public float starttime;
+
+    [System.NonSerialized]
+    public int AdsCount = 0;//動画広告用カウント
+    //[System.NonSerialized]
+    //public bool Ads_Mobvie;//動画広告用boolカウント
+
     // Start is called before the first frame update
     void Start()
     {
@@ -176,6 +183,7 @@ public class GManager : SingletonMonoBehaviour<GManager>
     {
         canvus0_title.SetActive(true);
         canvus0_howto.SetActive(false);
+        canvus0_reset.SetActive(false);
     }
     //ゲーム画面でポーズを選択したとき
     public void pause()
@@ -206,6 +214,7 @@ public class GManager : SingletonMonoBehaviour<GManager>
         EnemyTimer = 0.0f;
 
         GamePlay = 0;
+        Time.timeScale = 1.0f;
         canvus0.SetActive(true);
         canvus1.SetActive(false);
         MusicManager.Instance.MusicChange(0);
@@ -222,9 +231,15 @@ public class GManager : SingletonMonoBehaviour<GManager>
     //life=0になったとき
     public void gameover()
     {
-        //add++
+        AdsCount++;
         GamePlay = 3;
         gameover_flag = true;
         MusicManager.Instance.MusicStop();
+    }
+    //タイトル画面で記録消去を選択したとき
+    public void scorereset()
+    {
+        canvus0_reset.SetActive(true);
+        canvus0_title.SetActive(false);
     }
 }

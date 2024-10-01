@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class ButtonTitle : MonoBehaviour, IPointerClickHandler
 {
@@ -15,7 +16,7 @@ public class ButtonTitle : MonoBehaviour, IPointerClickHandler
     // Update is called once per frame
     void Update()
     {
-        
+
     }
     public void OnPointerClick(PointerEventData pointerData)
     {
@@ -45,6 +46,20 @@ public class ButtonTitle : MonoBehaviour, IPointerClickHandler
             if (myname == "HowtoDown")
             {
                 GManager.Instance.pageNO--;
+            }
+            if (myname == "ScoreReset")
+            {
+                SoundManager.Instance.Play("ボタン");
+                GManager.Instance.scorereset();
+            }
+            if (myname == "Delete")
+            {
+                SoundManager.Instance.Play("倒された");
+                GManager.Instance.score = 0;
+                GManager.Instance.Hscore = 0;
+                PlayerPrefs.SetInt("HIGHSCORE", 0);
+                GManager.Instance.pageNO = 0;
+                GManager.Instance.howtoend();
             }
         }
     }
