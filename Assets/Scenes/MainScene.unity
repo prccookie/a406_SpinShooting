@@ -2575,7 +2575,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 458794919}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c374bd0f23dab0740bb486e62d937b36, type: 3}
   m_Name: 
@@ -3440,7 +3440,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.6316305, g: 0.8867924, b: 0.68106806, a: 1}
+  m_Color: {r: 0.5783197, g: 0.7169812, b: 0.60605204, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3921,8 +3921,6 @@ MonoBehaviour:
   dameged_flag: 0
   gameover_flag: 0
   del_enemys: 0
-  pageNO: 0
-  starttime: 0
 --- !u!4 &794719183
 Transform:
   m_ObjectHideFlags: 0
@@ -5781,7 +5779,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -258.8, y: -77}
+  m_AnchoredPosition: {x: -258.80005, y: -77}
   m_SizeDelta: {x: 46.8, y: 21}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1276000394
@@ -6064,7 +6062,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.6316305, g: 0.8867924, b: 0.68106806, a: 1}
+  m_Color: {r: 0.5783197, g: 0.7169812, b: 0.60605204, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -7990,7 +7988,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.6316305, g: 0.8867924, b: 0.68106806, a: 1}
+  m_Color: {r: 0.5783197, g: 0.7169812, b: 0.60605204, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

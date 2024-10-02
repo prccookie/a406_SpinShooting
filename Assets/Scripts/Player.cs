@@ -5,9 +5,9 @@ using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
-    public float ShootTimer = 0.0f;
-    public float ShootApart = 1.0f;
-    public float HVShootTimer;
+    public float ShootTimer = 0.0f;//発射タイマー
+    public float ShootApart = 1.0f;//発射間隔
+    public float HVShootTimer;//高速連射モード制限時間
     public GameObject Bullet;
     public GameObject Bullet2;
     private SpriteRenderer myRenderer;
@@ -68,20 +68,14 @@ public class Player : MonoBehaviour
         
         if (GManager.Instance.HVshoot)
         {
+            //高速連射モード、発射間隔を0.6秒に変更
             ShootApart = 0.6f;
             HVShootTimer += Time.deltaTime;
             //myRenderer.sprite = GManager.Instance.HVshootPlayer_sprite;
             if (HVShootTimer > 6.0f)
             {
-                GManager.Instance.HVshoot = false;
-                GManager.Instance.HVshoot_off = true;
-                //myRenderer.sprite = mySprite;
-                ShootApart = 1.0f;
-                HVShootTimer = 0.0f;
-                ShootTimer = -1.0f;
-                GManager.Instance.score += GManager.Instance.score_atHVS * GManager.Instance.hit_atHVS;
-                GManager.Instance.score_atHVS = 0;
-                GManager.Instance.hit_atHVS = 0;
+                //制限時間を超えたら終了
+                HVS_end();
             }
         }
         if (GManager.Instance.dameged_flag && !respawn)
@@ -90,7 +84,8 @@ public class Player : MonoBehaviour
             //ライフ減算
             GManager.Instance.life --;
             ShootTimer = -5.0f;
-            HVShootTimer += 7.0f;
+            //高速連射モード終了
+            HVS_end();
             //自機が爆発する
             myRenderer.sprite = mySprites[3];
             SoundManager.Instance.Play("倒された");
@@ -125,5 +120,21 @@ public class Player : MonoBehaviour
                 GManager.Instance.del_enemys = true;
             }
         }
+    }
+    void HVS_end()
+    {
+        //高速連射モード終了処理
+        GManager.Instance.HVshoot = false;
+        GManager.Instance.HVshoot_off = true;
+        //myRenderer.sprite = mySprite;
+        //発射間隔を戻す
+        ShootApart = 1.0f;
+        //高速連射制限時間を戻す
+        HVShootTimer = 0.0f;
+        //1秒間発射できない
+        ShootTimer = -1.0f;
+        GManager.Instance.score += GManager.Instance.score_atHVS * GManager.Instance.hit_atHVS;
+        GManager.Instance.score_atHVS = 0;
+        GManager.Instance.hit_atHVS = 0;
     }
 }

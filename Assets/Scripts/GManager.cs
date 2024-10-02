@@ -63,14 +63,14 @@ public class GManager : SingletonMonoBehaviour<GManager>
     private float ReplayTimer = 0.0f;
     public float GameoverTimer = 0.0f;
 
-    //[SerializeField]
+    //[System.NonSerialized]
     public bool dameged_flag;
     public bool gameover_flag;
     public bool del_enemys;
 
-    [SerializeField]
+    [System.NonSerialized]
     public int pageNO;
-    [SerializeField]
+    [System.NonSerialized]
     public float starttime;
 
     [System.NonSerialized]
